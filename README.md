@@ -77,7 +77,4 @@ askless/
     └── storage.ts            # localStorage helpers
 ```
 
-## License
-
-MIT
 
