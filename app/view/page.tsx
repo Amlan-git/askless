@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { FAQDocument } from "@/lib/faq";
 import { FAQView } from "@/components/faq/FAQView";
 import { loadFAQ } from "@/lib/storage";
 import { PageContainer } from "@/components/layout/PageContainer";
 
-export default function ViewPage() {
+function ViewPageContent() {
   const [faqDoc, setFaqDoc] = useState<FAQDocument | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -77,6 +77,22 @@ export default function ViewPage() {
 
       {faqDoc && !isLoading && <FAQView doc={faqDoc} />}
     </PageContainer>
+  );
+}
+
+export default function ViewPage() {
+  return (
+    <Suspense
+      fallback={
+        <PageContainer>
+          <div className="flex items-center justify-center py-12">
+            <p className="text-gray-600">Loading...</p>
+          </div>
+        </PageContainer>
+      }
+    >
+      <ViewPageContent />
+    </Suspense>
   );
 }
 
