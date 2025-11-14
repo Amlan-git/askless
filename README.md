@@ -1,6 +1,7 @@
 # Askless
+LIVE: https://askless.vercel.app/
 
-AI-powered tool that converts messy customer messages into a clean, structured FAQ document.
+Askless is an AI-powered tool that converts messy customer messages into a clean, structured FAQ document.
 
 ## Features
 
